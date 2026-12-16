@@ -33,7 +33,7 @@ the mounting holes 0.30 mm off row b towards row a; the footprint matches it.
 | 21 | INCONTR | BERROR | OUTCONTR |
 | 22 | INIDENT | BCRQ | OUTIDENT |
 | 23 | INGRANT | BMINH* | OUTGRANT |
-| 25 / 26 / 27 | +15V / AN.RET / -15V (to J7, not fitted) | | |
+| 25 / 26 / 27 | +15V / AN.RET / -15V (bussed between slots, no source on the board) | | |
 | 28 | +12V | +12V | +12V |
 | 29 | POW.SENSE | POW.SENSE | POW.SENSE |
 | 30 | +5V standby | +5V standby | +5V standby |
