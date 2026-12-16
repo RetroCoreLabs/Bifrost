@@ -13,6 +13,12 @@ cards, a LOKI-style CPU card, or real ND-100 cards that only need the C connecto
 
 ![Bifrost rev1](docs/images/bifrost-rev1-3d.png)
 
+**[Open the interactive BOM](https://retrocorelabs.github.io/Bifrost/bifrost-rev1-ibom.html)** — board
+front and back with every part, track and net.
+
+[![Interactive BOM of Bifrost rev1](docs/hardware/bifrost-rev1-ibom.png)](https://retrocorelabs.github.io/Bifrost/bifrost-rev1-ibom.html)
+
+
 ## What it is
 
 - Four female DIN 41612 3x32 sockets (HCTL HC-CZ254-3-32-Z-11.5-G0-F, the mate of LOKI's
