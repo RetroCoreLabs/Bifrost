@@ -1,0 +1,48 @@
+# Bifrost
+
+A 4-slot ND-100 bus backplane (C connector only) for [LOKI](https://github.com/RetroCoreLabs/LOKI)
+cards, a LOKI-style CPU card, or real ND-100 cards that only need the C connector.
+
+![Bifrost rev1](docs/images/bifrost-rev1-3d.png)
+
+## What it is
+
+- Four female DIN 41612 3x32 sockets (HCTL HC-CZ254-3-32-Z-11.5-G0-F, the mate of LOKI's
+  right-angle male), 20.32 mm slot pitch. Slot 1 (left) is the CPU slot.
+- Wired as a real ND-100 C-connector backplane (ND-100-BUS-C-CONNECTOR, ND termination
+  sheet 880630):
+  - BD0-23 and all control lines bussed to every slot.
+  - Termination at **both** ends of the bus: BD0-23 220 ohm to +5V / 330 ohm to GND,
+    control lines 180 / 390 ohm. BREF, BDRY, BINACK, BMCL, BMEM, BMINH are pulled up to
+    **+5V standby**, as on ND's backplanes.
+  - Daisy chains INIDENT/OUTIDENT (a22/c22), INGRANT/OUTGRANT (a23/c23) and
+    INCONTR/OUTCONTR (a21/c21) are **not** bussed: OUT of slot n goes to IN of slot n+1.
+    Slot 1's IN pins are pulled up (inactive), slot 4's OUT pins are open.
+  - PA0-3 position code hard-wired per slot: slot n = n in binary (slot 1 = 0001).
+  - Power pins: GND rows 1/11/24/32, +5V rows 2/31, +12V row 28, +5V standby row 30,
+    POW.SENSE row 29. +-15 V and analogue return (rows 25-27, "Not Used" by ND) are bussed
+    to an optional, unfitted header J7.
+- Power from a PC power supply: **either** the ATX 24-pin (J5) **or** a drive 4-pin
+  Molex (J6). Use only one, unless both come from the same supply.
+  - The POWER switch grounds ATX PS_ON#, and switches the Molex path through two P-MOSFETs
+    (AO4407A) - the switch itself carries almost no current.
+  - ATX +5VSB feeds +5V standby; with the Molex input, +5V feeds it through a Schottky.
+  - ATX PWR_OK drives POW.SENSE through solder jumper JP1 (cut it if a card needs the
+    opposite polarity); a 10k pull-up holds POW.SENSE high with the Molex input.
+  - Green LED = +5V, red LED = +12V.
+- 2-layer, 2.0 mm thick FR-4, 187 x 124.5 mm, M3 corner holes and ten M3 holes for
+  card-guide rails above and below the slots.
+
+**Fill the slots from the left.** An empty slot (or an unpowered card) between the CPU and a
+controller breaks the IDENT/GRANT/CONTR chains, exactly as in an ND crate.
+
+## Files
+
+- `hardware/kicad/rev1/Bifrost.kicad_pro` - KiCad 9 project (schematic + board)
+- `hardware/kicad/rev1/footprints/Bifrost.pretty` - female DIN socket and MTS-102 toggle footprints
+- [docs/DESIGN.md](docs/DESIGN.md) - design notes, part choices, layout and checks
+
+## Status
+
+rev1, routed. KiCad DRC: 0 errors, 0 warnings, 0 unconnected; ERC: 0 errors, 0 warnings.
+Not built yet. Manufacturing files are not generated yet.
