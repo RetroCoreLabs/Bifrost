@@ -29,7 +29,7 @@ cards, a LOKI-style CPU card, or real ND-100 cards that only need the C connecto
   - PA0-3 position code hard-wired per slot: slot n = n in binary (slot 1 = 0001).
   - Power pins: GND rows 1/11/24/32, +5V rows 2/31, +12V row 28, +5V standby row 30,
     POW.SENSE row 29. +-15 V and analogue return (rows 25-27, "Not Used" by ND) are bussed
-    to an optional, unfitted header J7.
+    between the four slots only; the board has no source for them.
 - Power from a PC power supply: **either** the ATX 24-pin (J5) **or** a drive 4-pin
   Molex (J6). Use only one, unless both come from the same supply.
   - The POWER switch grounds ATX PS_ON#, and switches the Molex path through two P-MOSFETs
