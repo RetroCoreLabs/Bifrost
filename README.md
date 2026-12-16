@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/Bifrost-logo-light.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/Bifrost-logo-dark.png">
+    <img alt="Bifrost - ND-100 bus backplane" src="assets/Bifrost-logo-dark.png" width="640">
+  </picture>
+</p>
+
 # Bifrost
 
 A 4-slot ND-100 bus backplane (C connector only) for [LOKI](https://github.com/RetroCoreLabs/LOKI)

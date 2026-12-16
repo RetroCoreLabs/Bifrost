@@ -18,4 +18,9 @@
   (pad "1" thru_hole oval (at -4.7 0) (size 2.2 3.4) (drill oval 1.2 2.5) (layers "*.Cu" "*.Mask"))
   (pad "2" thru_hole oval (at 0.0 0) (size 2.2 3.4) (drill oval 1.2 2.5) (layers "*.Cu" "*.Mask"))
   (pad "3" thru_hole oval (at 4.7 0) (size 2.2 3.4) (drill oval 1.2 2.5) (layers "*.Cu" "*.Mask"))
+	(model "${KIPRJMOD}/footprints/Bifrost.3dshapes/SW_Toggle_MTS102_SPDT_THT.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -1018,7 +1018,7 @@
 		(remove_unused_layers no)
 	)
 	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Connector_DIN.3dshapes/DIN41612_C_3x32_Female_Vertical_THT.step"
+	(model "${KIPRJMOD}/footprints/Bifrost.3dshapes/HCTL_HC-CZ254-3-32-Z-11.5-G0-F.step"
 		(offset
 			(xyz 0 0 0)
 		)

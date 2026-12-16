@@ -90,6 +90,14 @@ Using both inputs from two different supplies parallels them through Q1/Q2 - don
   about 5.3 A per layer, 0.4 mm via about 1.9 A. +12V from J5 runs on one 2 mm track and
   three vias (about 4-6 A); +5V runs in the pours.
 
+### Silkscreen
+
+- Back: Bifrost logo (`Bifrost:Bifrost_Logo_46mm`, LOGO1, 46 x 9.5 mm, from `assets/Bifrost.svg`)
+  and "Copyright Ronny Hansen, 2026", in the strip between H3 and H10 along the bottom edge.
+- Front: bridge emblem (`Bifrost:Bifrost_Bridge_14mm`, LOGO2, 14 x 9.8 mm, from
+  `assets/Bifrost-Bridge.svg`) left of the title text; title line carries rev1 and 2026-12.
+- Smallest logo stroke is about 0.5 mm (subtitle letters), above JLCPCB's 0.15 mm silk minimum.
+
 ## Mechanics
 
 - Cards stand on the sockets with nothing else holding them. Ten M3 holes above and below

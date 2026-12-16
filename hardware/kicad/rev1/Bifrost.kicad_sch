@@ -54034,7 +54034,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-24A_2x12_P4.20mm_Vertical"
+		(property "Footprint" "Bifrost:Molex_Mini-Fit_Jr_5566-24A_2x12_P4.20mm_Vertical"
 			(at 38.1 63.5 0)
 			(effects
 				(font
@@ -55280,7 +55280,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_TE-Connectivity:TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical"
+		(property "Footprint" "Bifrost:TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical"
 			(at 38.1 116.84 0)
 			(effects
 				(font
