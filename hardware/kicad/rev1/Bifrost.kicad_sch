@@ -14701,7 +14701,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220"
+		(property "Value" "180"
 			(at 342.9 204.47 0)
 			(effects
 				(font
@@ -14719,7 +14719,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17957"
+		(property "LCSC" "C17924"
 			(at 338.582 203.2 90)
 			(effects
 				(font
@@ -14728,7 +14728,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1206W4F2200T5E"
+		(property "MPN" "1206W4F1800T5E"
 			(at 338.582 203.2 90)
 			(effects
 				(font
@@ -14790,7 +14790,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "390"
 			(at 342.9 217.17 0)
 			(effects
 				(font
@@ -14808,7 +14808,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25374"
+		(property "LCSC" "C4491"
 			(at 338.582 215.9 90)
 			(effects
 				(font
@@ -14817,7 +14817,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1206W4J0331T5E"
+		(property "MPN" "1206W4F3900T5E"
 			(at 338.582 215.9 90)
 			(effects
 				(font
@@ -23601,7 +23601,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220"
+		(property "Value" "180"
 			(at 342.9 300.99 0)
 			(effects
 				(font
@@ -23619,7 +23619,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17957"
+		(property "LCSC" "C17924"
 			(at 338.582 299.72 90)
 			(effects
 				(font
@@ -23628,7 +23628,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1206W4F2200T5E"
+		(property "MPN" "1206W4F1800T5E"
 			(at 338.582 299.72 90)
 			(effects
 				(font
@@ -23690,7 +23690,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "390"
 			(at 342.9 313.69 0)
 			(effects
 				(font
@@ -23708,7 +23708,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25374"
+		(property "LCSC" "C4491"
 			(at 338.582 312.42 90)
 			(effects
 				(font
@@ -23717,7 +23717,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1206W4J0331T5E"
+		(property "MPN" "1206W4F3900T5E"
 			(at 338.582 312.42 90)
 			(effects
 				(font
