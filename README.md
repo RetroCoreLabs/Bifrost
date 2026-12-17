@@ -26,9 +26,11 @@ front and back with every part, track and net.
 - Wired as a real ND-100 C-connector backplane (ND-100-BUS-C-CONNECTOR, ND termination
   sheet 880630):
   - BD0-23 and all control lines bussed to every slot.
-  - Termination at **both** ends of the bus: BD0-23 220 ohm to +5V / 330 ohm to GND,
-    control lines 180 / 390 ohm. BREF, BDRY, BINACK, BMCL, BMEM, BMINH are pulled up to
-    **+5V standby**, as on ND's backplanes.
+  - Termination at **both** ends of the bus, exactly as ND's termination sheet 880630 says
+    ("Every Control-line is terminated by four resistors, one 180 Ω to +5V and one 390 Ω to
+    Ground at each end ..."): BD0-23 220 ohm to +5V / 330 ohm to GND, control lines
+    180 / 390 ohm. BREF, BDRY, BINACK, BMCL, BMEM, BMINH are pulled up to **+5V standby**,
+    as on ND's backplanes. The sheet is quoted in full in [docs/DESIGN.md](docs/DESIGN.md#termination).
   - Daisy chains INIDENT/OUTIDENT (a22/c22), INGRANT/OUTGRANT (a23/c23) and
     INCONTR/OUTCONTR (a21/c21) are **not** bussed: OUT of slot n goes to IN of slot n+1.
     Slot 1's IN pins are pulled up (inactive), slot 4's OUT pins are open.
@@ -43,7 +45,10 @@ front and back with every part, track and net.
   - ATX +5VSB feeds +5V standby; with the Molex input, +5V feeds it through a Schottky.
   - ATX PWR_OK drives POW.SENSE through solder jumper JP1 (cut it if a card needs the
     opposite polarity); a 10k pull-up holds POW.SENSE high with the Molex input.
-  - Green LED = +5V, red LED = +12V.
+  - Green LED = +5V, red LED = +12V, yellow LED = +5V standby.
+- Bus monitor LEDs: seven red LEDs (MCL, I10, I11, I12, I13, I15, REQ) light while BMCL,
+  BINT10-13, BINT15 or BREQ is asserted, driven by a 74HCT540 on +5V that only reads the bus
+  (about 1 µA per line).
 - 2-layer, 2.0 mm thick FR-4, 187 x 124.5 mm, M3 corner holes and ten M3 holes for
   card-guide rails above and below the slots.
 
@@ -58,5 +63,5 @@ controller breaks the IDENT/GRANT/CONTR chains, exactly as in an ND crate.
 
 ## Status
 
-rev1, routed. KiCad DRC: 0 errors, 0 warnings, 0 unconnected; ERC: 0 errors, 0 warnings.
+rev1, routed. KiCad DRC: 0 errors, 0 warnings, 0 unconnected, schematic parity clean; ERC: 0 errors, 0 warnings.
 Not built yet. Manufacturing files are not generated yet.

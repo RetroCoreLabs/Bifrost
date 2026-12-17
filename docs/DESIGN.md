@@ -42,19 +42,107 @@ the mounting holes 0.30 mm off row b towards row a; the footprint matches it.
 
 ## Termination
 
-Both ends of the bus, as ND does: a bank left of slot 1 and a bank right of slot 4.
-Every terminated line has its own pull-up and pull-down (1206, 250 mW):
+Bifrost terminates the bus exactly as ND's own termination sheet says. The sheet is quoted
+here because it is the only ND document that gives the resistor values.
 
-- BD0-23: 220 ohm / 330 ohm (rests at 3.0 V).
-- 26 control lines: 180 ohm / 390 ohm (rests at 3.4 V).
+**Source 1 - Norsk Data, "ND-100 / General Product Information - ND-100-BUS termination",
+880630 (30 June 1988), 2 pages** (typed out in NDInsight
+`SINTRAN/Devices/BusSignals/ND-100-BUS-TERMINATION.md`). ND's text, word for word:
 
-Idle current on +5V:
+> Every Control-line is terminated by four resistors, one 180 Ω to +5V and one 390 Ω to Ground
+> at each end (DIL-resistor packs), except for BREF (Ca12), BDRY (Ca19), BINACK (Cb19),
+> BMCL (Cb20), BMEM (Cc20) and BMINH (Cb23) which are terminated by 180 Ω/390 Ω to +5VStb/GND
+> (SIL-resistor packs).
+>
+> The multiplexed Data and Address-BUS (BD 0-23) are terminated by 220 Ω/330 Ω to +5V/GND
+> (DIL-resistor packs).
 
-\[ 24 \cdot 2 \cdot \frac{5}{550} + 26 \cdot 2 \cdot \frac{5}{570} \approx 0.44 + 0.46 \approx 0.9\ \text{A} \]
+The drawing on the same page shows one resistor to the supply and one to ground at **both**
+ends of the bus, labelled "+5V for DIL-resistorpacks, +5VStb for SIL-resistorpacks". The pin
+table on the sheet heads its resistor columns "2X-Ω" (each value fitted twice, once per end) and
+gives the DC level to measure on every line: 3.0 V on BD0-23, 3.4 V on the control lines.
 
-A control line held low puts \( 5^2 / 180 \approx 139\ \text{mW} \) into each 180 ohm resistor,
-a BD line \( 5^2/220 \approx 114\ \text{mW} \) into each 220 ohm: within the 250 mW rating
+**Source 2 - ND-06.016.01 NORD-100 Input/Output System (1980), Appendix F, p. 213 (F-1)**, as
+read in NDInsight `ND-100-BUS-CYCLES.md` and LOKI `docs/HARDWARE.md` (the PDF is a scan
+without a text layer, so this is a reading, not an extracted quote):
+
+> Logical "0" - 2.4 to 5.0 V; Logical "1" - 0 to 0.5 V. The normal TTL noise margins are
+> assumed, but it is recommended to use receivers with hysteresis on sensitive inputs,
+> especially on signals that are at "1" while the data bus switches. Maximum load = 0.8 mA for
+> each slot.
+
+So every bus line is active low, and anything Bifrost hangs on the bus itself (the LED buffer
+below) must stay far under 0.8 mA per line. The "Bus Termination Circuitry" figure in
+ND-06.016.01 is about ending a bus cycle on timeout, not about these resistors.
+
+### What Bifrost fits
+
+One bank left of slot 1 and one right of slot 4, a pull-up and a pull-down per line per end,
+1206 thick-film (250 mW), UNI-ROYAL:
+
+| Group | Lines | Pull-up | Pull-down | Supply | Left bank (pull-up / pull-down) | Right bank | Rests at |
+|---|---|---|---|---|---|---|---|
+| Data / address | BD0-BD23 (24) | 220 Ω | 330 Ω | +5V | R101-R124 / R151-R174 | R201-R224 / R251-R274 | 3.0 V |
+| Control | LOAD, BREQ, RESTART, RUN, BINT10, CONTINUE, BINT11, BINT12, STOP, BINT13, SEMRQ, BLANK, BINT15, BINPUT, BPARERR, BDAP, BIOXE, BAPR, BERROR, BCRQ (20) | 180 Ω | 390 Ω | +5V | R126-R141, R144, R145, R148, R149 / R176-R191, R194, R195, R198, R199 | same +100 | 3.4 V |
+| Control on standby | BREF, BDRY, BINACK, BMCL, BMEM, BMINH (6) | 180 Ω | 390 Ω | +5V standby | R125, R142, R143, R146, R147, R150 / R175, R192, R193, R196, R197, R200 | same +100 | 3.4 V |
+| Not terminated | PA0-PA3, IN/OUTCONTR, IN/OUTIDENT, IN/OUTGRANT | - | - | - | - | - | - |
+
+BCRQ is marked "Not Used" on the sheet but is still terminated there, so Bifrost terminates
+it too. BINT14 has no C-connector pin. The daisy chains and PA0-3 are point-to-point and
+unterminated, as on the sheet.
+
+The resting levels follow from the values:
+
+\[ V_{BD} = 5 \cdot \frac{330}{220 + 330} = 3.0\ \text{V}, \qquad V_{ctl} = 5 \cdot \frac{390}{180 + 390} \approx 3.42\ \text{V} \]
+
+### Drive current a card needs
+
+With both ends fitted, a driver sees two pull-ups and two pull-downs in parallel (90 Ω / 195 Ω
+on a control line, 110 Ω / 165 Ω on BD). To hold a line at 0.4 V:
+
+\[ I_{ctl} = \frac{5 - 0.4}{90} - \frac{0.4}{195} \approx 49\ \text{mA}, \qquad I_{BD} = \frac{5 - 0.4}{110} - \frac{0.4}{165} \approx 39\ \text{mA} \]
+
+This is why ND's cards use 7438/7407 (48 mA) on control lines and 74S240/74AS648 on BD, and why
+LOKI uses strong drivers (LOKI `docs/HARDWARE.md`).
+
+### Power in the terminators
+
+Idle (all lines high), both ends:
+
+\[ I_{+5V} = 24 \cdot 2 \cdot \frac{5}{550} + 20 \cdot 2 \cdot \frac{5}{570} \approx 0.44 + 0.35 \approx 0.79\ \text{A} \]
+
+\[ I_{+5VSB} = 6 \cdot 2 \cdot \frac{5}{570} \approx 0.105\ \text{A} \]
+
+A control line held low puts \( 5^2 / 180 \approx 139\ \text{mW} \) into each 180 Ω resistor,
+a BD line \( 5^2/220 \approx 114\ \text{mW} \) into each 220 Ω: within the 250 mW rating
 of a 1206 even if a line is held low indefinitely.
+
+## Bus monitor LEDs
+
+Seven red LEDs show the bus lines that are most useful when bringing up a card: BMCL, BINT10,
+BINT11, BINT12, BINT13, BINT15 and BREQ. A LED is **lit while its line is asserted (low)**.
+They sit in a row below the slot-1 terminator bank, labelled MCL I10 I11 I12 I13 I15 REQ.
+
+- U1 74HCT540 (Nexperia 74HCT540D,653, LCSC C547776), an inverting octal buffer: a low bus line
+  gives a high output, which lights the LED through 1 kΩ (R304-R310, red NCD0805R1, D7-D13).
+  Both enables and the spare input are tied to GND; the spare output is open. C25 100 nF decouples it.
+  U1 is a JLCPCB **extended** part (one-off loading fee); everything else in the block is basic.
+- Input load: HCT inputs leak at most ±1 µA, nothing against ND's 0.8 mA per slot. The LEDs
+  only read the bus; U1 never drives it.
+- U1 runs on **+5V, not standby**. The control lines (BINT, BREQ) are terminated to +5V and fall
+  to 0 V when +5V is off; a buffer on standby would then light every LED as "asserted". On +5V
+  the row is simply dark in ATX standby.
+- BMCL is terminated to +5V standby, so it stays at 3.4 V while +5V is off. R311 (10 kΩ) in
+  series limits the current into U1's input clamp to about
+  \( (3.4 - 0.5)/10\,\text{k}\Omega \approx 0.3\ \text{mA} \).
+- LED current (V_F about 2.0 V typical, V_OH about 4.8 V at this load):
+  \( (4.8 - 2.0)/1\,\text{k}\Omega \approx 2.8\ \text{mA} \) per LED, about 20 mA for all
+  seven, well inside the 74HCT540's supply and output limits.
+- No pulse stretcher: a BMCL or BREQ pulse of a few microseconds is too short to see. Interrupt
+  requests are held until the CPU answers with IDENT, so a stuck BINT stays lit.
+- D6 (yellow KT-0805Y, R312 1 kΩ) on +5V standby sits with the power LEDs (D4 green +5V,
+  D5 red +12V) and is lit whenever standby power is present: ATX 5VSB, or +5V through D3 on
+  the Molex input. It adds about 3 mA to the standby load.
 
 ## Power entry
 
@@ -109,7 +197,8 @@ Using both inputs from two different supplies parallels them through Q1/Q2 - don
 ## Checks done
 
 - ERC (KiCad 9 CLI): 0 errors, 0 warnings.
-- DRC (KiCad 9 CLI, zones filled): 0 errors, 0 warnings, 0 unconnected.
+- DRC (KiCad 9 CLI, zones filled, schematic parity on): 0 errors, 0 warnings, 0 unconnected,
+  0 parity differences.
 - Every bus net, chain link and PA code checked against the netlist.
 
 ## Not verified
