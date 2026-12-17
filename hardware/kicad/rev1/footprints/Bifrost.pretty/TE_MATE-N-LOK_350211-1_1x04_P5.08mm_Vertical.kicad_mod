@@ -827,8 +827,14 @@
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/footprints/Bifrost.3dshapes/TE_MATE-N-LOK_350211-1_1x04_P5.08mm_Vertical.step"
-		(offset (xyz 0 0 0))
-		(scale (xyz 1 1 1))
-		(rotate (xyz 0 0 0))
+		(offset
+			(xyz 0 0 0.76)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
 	)
 )
