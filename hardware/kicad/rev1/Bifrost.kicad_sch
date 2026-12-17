@@ -29857,15 +29857,15 @@
 		(uuid "1eff2f5c-2732-40ad-bfdb-57b76a518d4e")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 297.18 76.2 270)
+		(lib_id "power:+5V")
+		(at 297.18 76.2 90)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "32fd9093-7bd8-48f8-a0fc-9f6c1b4283a2")
+		(uuid "ffa155f6-4d3a-4554-ba93-1d45b4a0cfe5")
 		(property "Reference" "#PWR005"
-			(at 290.83 76.2 0)
+			(at 300.99 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29873,13 +29873,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "+5V"
 			(at 293.88 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -29900,7 +29900,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
 			(at 297.18 76.2 0)
 			(effects
 				(font
@@ -32149,15 +32149,15 @@
 		(uuid "de0d8b9f-958a-4dfc-b967-10384feeed4b")
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 368.3 73.66 90)
+		(lib_id "power:GND")
+		(at 368.3 73.66 270)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ba224c3b-5f3b-4b6d-bbe3-bc99d32af3f1")
+		(uuid "e66dc280-7128-4233-81c5-7a4508e9df8b")
 		(property "Reference" "#PWR024"
-			(at 372.11 73.66 0)
+			(at 361.95 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32165,13 +32165,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "GND"
 			(at 365.0 73.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -32192,7 +32192,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 368.3 73.66 0)
 			(effects
 				(font
@@ -32221,15 +32221,15 @@
 		(uuid "45ab47fc-97f5-42d3-a7f0-ef59a61f6b92")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 368.3 76.2 270)
+		(lib_id "power:+5V")
+		(at 368.3 76.2 90)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fed06e9a-f697-4eba-ab8d-e04d9e69774f")
+		(uuid "6e637f99-51d6-4142-9e73-4696455adbfe")
 		(property "Reference" "#PWR025"
-			(at 361.95 76.2 0)
+			(at 372.11 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32237,13 +32237,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "+5V"
 			(at 365.0 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -32264,7 +32264,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
 			(at 368.3 76.2 0)
 			(effects
 				(font
@@ -32966,7 +32966,7 @@
 			)
 		)
 	)
-	(text "J1: SLOT 1 - CPU card   PA3..0 = 0001"
+	(text "J1: SLOT 1 - CPU card   PA0..3 = 0011"
 		(exclude_from_sim no)
 		(at 289.56 33.02 0)
 		(effects
@@ -33394,15 +33394,15 @@
 		(uuid "b4f6943d-cbe2-4b8f-a632-8953a57cf853")
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 414.02 73.66 90)
+		(lib_id "power:GND")
+		(at 414.02 73.66 270)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a02ba923-69ee-428c-9c57-dc5ca98be7c7")
+		(uuid "09c0df09-d79e-4438-8abe-abdeedbc1063")
 		(property "Reference" "#PWR035"
-			(at 417.83 73.66 0)
+			(at 407.67 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33410,13 +33410,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "GND"
 			(at 410.72 73.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -33437,7 +33437,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 414.02 73.66 0)
 			(effects
 				(font
@@ -35830,15 +35830,15 @@
 		(uuid "d9cac1bb-5117-454c-bc44-ee547456b2bb")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 485.14 76.2 270)
+		(lib_id "power:+5V")
+		(at 485.14 76.2 90)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "78cb8281-1501-4c77-b266-bca32d0cf4b2")
+		(uuid "9fb7f83c-a1f8-4c72-b9df-c4b53bd4600d")
 		(property "Reference" "#PWR056"
-			(at 478.79 76.2 0)
+			(at 488.95 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35846,13 +35846,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "+5V"
 			(at 481.84 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -35873,7 +35873,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
 			(at 485.14 76.2 0)
 			(effects
 				(font
@@ -36575,7 +36575,7 @@
 			)
 		)
 	)
-	(text "J2: SLOT 2   PA3..0 = 0010"
+	(text "J2: SLOT 2   PA0..3 = 0010"
 		(exclude_from_sim no)
 		(at 406.4 33.02 0)
 		(effects
@@ -37003,15 +37003,15 @@
 		(uuid "2b0d25f3-8064-4323-948e-592df216d3fa")
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 530.86 73.66 90)
+		(lib_id "power:GND")
+		(at 530.86 73.66 270)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7cc59cea-fde8-4fe6-aeb5-33280dd83657")
+		(uuid "9ee582f9-7a73-40c4-82e0-6d47d4ada52b")
 		(property "Reference" "#PWR066"
-			(at 534.67 73.66 0)
+			(at 524.51 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37019,13 +37019,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "GND"
 			(at 527.56 73.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -37046,7 +37046,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 530.86 73.66 0)
 			(effects
 				(font
@@ -37075,15 +37075,15 @@
 		(uuid "545306f7-5108-4d02-8444-7bdd5433636b")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 530.86 76.2 270)
+		(lib_id "power:+5V")
+		(at 530.86 76.2 90)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "79e89078-6fb2-498e-bbab-0227a7977666")
+		(uuid "aab307a0-dd27-40de-bbf0-a208c5cac668")
 		(property "Reference" "#PWR067"
-			(at 524.51 76.2 0)
+			(at 534.67 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37091,13 +37091,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "+5V"
 			(at 527.56 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -37118,7 +37118,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
 			(at 530.86 76.2 0)
 			(effects
 				(font
@@ -39367,15 +39367,15 @@
 		(uuid "3ab47bcf-9b2f-4e55-a702-409a3b4b21b3")
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 601.98 73.66 90)
+		(lib_id "power:GND")
+		(at 601.98 73.66 270)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "98cead45-7fef-45ad-9bac-e56d6582b55a")
+		(uuid "083eda21-4948-4f67-9c96-ae11e1bcae4f")
 		(property "Reference" "#PWR086"
-			(at 605.79 73.66 0)
+			(at 595.63 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39383,13 +39383,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "GND"
 			(at 598.68 73.66 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -39410,7 +39410,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 601.98 73.66 0)
 			(effects
 				(font
@@ -40184,7 +40184,7 @@
 			)
 		)
 	)
-	(text "J3: SLOT 3   PA3..0 = 0011"
+	(text "J3: SLOT 3   PA0..3 = 0001"
 		(exclude_from_sim no)
 		(at 523.24 33.02 0)
 		(effects
@@ -43048,15 +43048,15 @@
 		(uuid "26ef72ac-0832-4f9b-a286-72b60236b71a")
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 718.82 76.2 90)
+		(lib_id "power:GND")
+		(at 718.82 76.2 270)
 		(unit 1)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d6a1590c-c68d-4677-8809-930c9501696a")
+		(uuid "65e28a97-787b-46e7-8e76-a9531b51cfc3")
 		(property "Reference" "#PWR118"
-			(at 722.63 76.2 0)
+			(at 712.47 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43064,13 +43064,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "GND"
 			(at 715.52 76.2 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -43091,7 +43091,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 718.82 76.2 0)
 			(effects
 				(font
@@ -43742,7 +43742,7 @@
 			)
 		)
 	)
-	(text "J4: SLOT 4   PA3..0 = 0100"
+	(text "J4: SLOT 4   PA0..3 = 0000 (rightmost)"
 		(exclude_from_sim no)
 		(at 640.08 33.02 0)
 		(effects

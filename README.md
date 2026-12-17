@@ -34,7 +34,7 @@ front and back with every part, track and net.
   - Daisy chains INIDENT/OUTIDENT (a22/c22), INGRANT/OUTGRANT (a23/c23) and
     INCONTR/OUTCONTR (a21/c21) are **not** bussed: OUT of slot n goes to IN of slot n+1.
     Slot 1's IN pins are pulled up (inactive), slot 4's OUT pins are open.
-  - PA0-3 position code hard-wired per slot: slot n = n in binary (slot 1 = 0001).
+  - PA0-3 card position code hard-wired per slot as in the ND-110 manual: 0000 in the rightmost slot (furthest from the CPU), counting up towards the CPU.
   - Power pins: GND rows 1/11/24/32, +5V rows 2/31, +12V row 28, +5V standby row 30,
     POW.SENSE row 29. +-15 V and analogue return (rows 25-27, "Not Used" by ND) are bussed
     between the four slots only; the board has no source for them.

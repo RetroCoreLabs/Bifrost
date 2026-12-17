@@ -91,6 +91,28 @@ BCRQ is marked "Not Used" on the sheet but is still terminated there, so Bifrost
 it too. BINT14 has no C-connector pin. The daisy chains and PA0-3 are point-to-point and
 unterminated, as on the sheet.
 
+### Card position code PA0-PA3
+
+PA0 Cc13, PA1 Ca13, PA2 Cc14, PA3 Ca14. Each slot ties them to +5V (1) or GND (0) as
+ND-06.026.1 ND-110 Functional Description p123 gives it:
+
+> The card position code lines PA0 - PA3 are connected to +5V and 0V according to the
+> following table. [PA0 PA1 PA2 PA3 = 0000 rightmost, 0001 rightmost - 1, 0010 rightmost - 2,
+> binary sequence; rightmost = card position furthest from CPU.] The PA0-3 signal lines were
+> previously used by memory cards, but are now no longer used.
+
+| Slot | PA0 Cc13 | PA1 Ca13 | PA2 Cc14 | PA3 Ca14 |
+|---|---|---|---|---|
+| J1 (CPU, leftmost) | 0 | 0 | 1 | 1 |
+| J2 | 0 | 0 | 1 | 0 |
+| J3 | 0 | 0 | 0 | 1 |
+| J4 (rightmost) | 0 | 0 | 0 | 0 |
+
+The bit order is the table read literally (PA3 changes first). It comes from the manual's
+text; ND's own backplanes have not been measured to confirm it. ND-06.016.01 and ND-11.020.01
+also say PA define the device numbers of the analog and digital process interfaces. No CPU,
+SCSI or SMD controller found so far reads them, and LOKI does not.
+
 The resting levels follow from the values:
 
 \[ V_{BD} = 5 \cdot \frac{330}{220 + 330} = 3.0\ \text{V}, \qquad V_{ctl} = 5 \cdot \frac{390}{180 + 390} \approx 3.42\ \text{V} \]
@@ -116,6 +138,21 @@ Idle (all lines high), both ends:
 A control line held low puts \( 5^2 / 180 \approx 139\ \text{mW} \) into each 180 Ω resistor,
 a BD line \( 5^2/220 \approx 114\ \text{mW} \) into each 220 Ω: within the 250 mW rating
 of a 1206 even if a line is held low indefinitely.
+
+### Compared with ND's own Compact backplane (print 324409)
+
+Photos of two 12-slot ND Compact backplanes were traced (NDInsight
+`SINTRAN/Devices/BusSignals/ND-Compact-Backwiring/README.md`):
+
+- Bus lines join the same pin in every slot, as on Bifrost. ND swaps the layer at every
+  connector (the pin is the via); Bifrost keeps each line in one lane. Electrically the same.
+- The chains have one link per chain per slot pair; at the ends the links go round the resistor
+  packs. Bifrost has the same one link per gap. The direction on the Compact is not visible in the
+  photos.
+- Per end ND fits seven SIL packs: three 220/330 (BD0-23), three 180/390 (20 control lines,
+  4 positions unused), one flat 180/390 pack for the six standby lines. Each standing pack is 16 of
+  Bifrost's resistors, the flat pack 12: 100 per end, the same as R101-R200 / R201-R300.
+- ND places each bank between the last two slots; Bifrost places it beyond the end slot.
 
 ## Bus monitor LEDs
 
