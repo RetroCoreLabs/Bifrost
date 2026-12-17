@@ -60,6 +60,7 @@ controller breaks the IDENT/GRANT/CONTR chains, exactly as in an ND crate.
 - `hardware/kicad/rev1/Bifrost.kicad_pro` - KiCad 9 project (schematic + board)
 - `hardware/kicad/rev1/footprints/Bifrost.pretty` - female DIN socket and MTS-102 toggle footprints
 - [docs/DESIGN.md](docs/DESIGN.md) - design notes, part choices, layout and checks
+- [docs/ORDERING.md](docs/ORDERING.md) - JLCPCB order files, part availability and how to pre-order the DIN connectors
 
 ## Status
 
