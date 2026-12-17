@@ -7,3 +7,4 @@ fp-info-cache
 *.bak
 # working drafts
 hardware/kicad/rev1/vector-drafts/
+*.FCBak
