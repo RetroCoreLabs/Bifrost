@@ -61,8 +61,18 @@ controller breaks the IDENT/GRANT/CONTR chains, exactly as in an ND crate.
 - `hardware/kicad/rev1/footprints/Bifrost.pretty` - female DIN socket and MTS-102 toggle footprints
 - [docs/DESIGN.md](docs/DESIGN.md) - design notes, part choices, layout and checks
 - [docs/ORDERING.md](docs/ORDERING.md) - JLCPCB order files, part availability and how to pre-order the DIN connectors
+- [docs/COST.md](docs/COST.md) - what a batch of five is estimated to cost, and how the estimate is made
+- `hardware/kicad/rev1/Bifrost-manufacturing/` - gerbers, BOM and placement file for JLCPCB, with the
+  [pin 1 and polarity check](hardware/kicad/rev1/Bifrost-manufacturing/README.md) to do before paying
 
 ## Status
 
 rev1, routed. KiCad DRC: 0 errors, 0 warnings, 0 unconnected, schematic parity clean; ERC: 0 errors, 0 warnings.
-Not built yet. Manufacturing files are not generated yet.
+Manufacturing files for JLCPCB are made ([docs/ORDERING.md](docs/ORDERING.md)). Not ordered and not built yet.
+
+## Estimated cost
+
+Assembly and parts for five boards at JLCPCB, every part fitted: about 140 USD, 28 USD a board
+(estimate of 2026-12-20, not a quote). **The bare boards are not in that sum**: the board is larger
+than 100 x 100 mm and 2.0 mm thick, so only JLCPCB's quote form prices it. Shipping and tax come on
+top. The sum, the parts and what it leaves out: [docs/COST.md](docs/COST.md).

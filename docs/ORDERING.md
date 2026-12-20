@@ -34,7 +34,9 @@ pull-up holding a line low dissipates 5^2/180 = 139 mW, above an 0805's 125 mW r
 
 ## The DIN connector is the limit
 
-JLCPCB had **16** of C5377898 in stock on 2026-12-17. Each board needs 4, so:
+JLCPCB had **16** of C5377898 in stock on 2026-12-17. A copy of JLCPCB's parts list
+(jlcsearch.tscircuit.com) showed **0** on 2026-12-19; check the stock on JLCPCB's own page before
+choosing, because with none in stock only options 2 and 3 are left. Each board needs 4, so:
 
 - 4 assembled boards use all 16;
 - 5 assembled boards need 20.
@@ -84,3 +86,4 @@ J1-J6 and SW1. Check that Economic PCBA accepts a 2.0 mm board with these throug
 parts; if not, the form moves the order to Standard PCBA.
 
 Prices, stock and fees above are from JLCPCB's site on 2026-12-17. Confirm them on the quote.
+An estimate of the whole order, without the bare boards, is in [COST.md](COST.md).
