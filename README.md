@@ -11,12 +11,16 @@
 A 4-slot ND-100 bus backplane (C connector only) for [LOKI](https://github.com/RetroCoreLabs/LOKI)
 cards, a LOKI-style CPU card, or real ND-100 cards that only need the C connector.
 
+Documentation site, with search and every document in a menu: <https://retrocorelabs.github.io/Bifrost/>.
+Source and issues: <https://github.com/RetroCoreLabs/Bifrost>.
+
 ![Bifrost rev1](docs/images/bifrost-rev1-3d.png)
 
-**[Open the interactive BOM](https://retrocorelabs.github.io/Bifrost/bifrost-rev1-ibom.html)** — board
-front and back with every part, track and net.
+**[Open the interactive BOM](https://retrocorelabs.github.io/Bifrost/docs/hardware/bifrost-rev1-ibom.html)** — board
+front and back with every part, track and net. **[Board files](docs/FILES.md)** — everything to
+download in one place.
 
-[![Interactive BOM of Bifrost rev1](docs/hardware/bifrost-rev1-ibom.png)](https://retrocorelabs.github.io/Bifrost/bifrost-rev1-ibom.html)
+[![Interactive BOM of Bifrost rev1](docs/hardware/bifrost-rev1-ibom.png)](https://retrocorelabs.github.io/Bifrost/docs/hardware/bifrost-rev1-ibom.html)
 
 
 ## What it is
@@ -59,6 +63,7 @@ controller breaks the IDENT/GRANT/CONTR chains, exactly as in an ND crate.
 
 - `hardware/kicad/rev1/Bifrost.kicad_pro` - KiCad 9 project (schematic + board)
 - `hardware/kicad/rev1/footprints/Bifrost.pretty` - female DIN socket and MTS-102 toggle footprints
+- [docs/FILES.md](docs/FILES.md) - every file to download on one page
 - [docs/DESIGN.md](docs/DESIGN.md) - design notes, part choices, layout and checks
 - [docs/ORDERING.md](docs/ORDERING.md) - JLCPCB order files, part availability and how to pre-order the DIN connectors
 - [docs/COST.md](docs/COST.md) - what a batch of five is estimated to cost, and how the estimate is made
@@ -76,3 +81,22 @@ Assembly and parts for five boards at JLCPCB, every part fitted: about 140 USD, 
 (estimate of 2026-12-20, not a quote). **The bare boards are not in that sum**: the board is larger
 than 100 x 100 mm and 2.0 mm thick, so only JLCPCB's quote form prices it. Shipping and tax come on
 top. The sum, the parts and what it leaves out: [docs/COST.md](docs/COST.md).
+
+## Documentation site
+
+<https://retrocorelabs.github.io/Bifrost/> is built from the Markdown files of this repository by
+MkDocs with the Material theme, on every push to `main` (`.github/workflows/docs.yml`). The page
+tree on the left is made from the folders: a new `.md` file is on the site without further work.
+What is left out, and the addresses of the earlier site that are forwarded, are in
+`docs-site/mkdocs.yml`.
+
+Build it before pushing a change to a document, from the repository root, into a folder outside the
+checkout. It must end without a warning:
+
+```
+python -m venv ../bifrost-site-venv
+../bifrost-site-venv/bin/pip install -r docs-site/requirements.txt
+../bifrost-site-venv/bin/mkdocs build --strict -f docs-site/mkdocs.yml -d ../bifrost-site-out
+```
+
+On Windows the two programs are in `..\bifrost-site-venv\Scripts\`.
