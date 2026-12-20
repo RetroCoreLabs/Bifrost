@@ -154,6 +154,57 @@ Photos of two 12-slot ND Compact backplanes were traced (NDInsight
   Bifrost's resistors, the flat pack 12: 100 per end, the same as R101-R200 / R201-R300.
 - ND places each bank between the last two slots; Bifrost places it beyond the end slot.
 
+## Daisy chains
+
+Three chains run from slot to slot instead of being bussed: IDENT (row 22), GRANT (row 23) and
+CONTR (row 21). On every one the OUT pin of a slot (row c) goes to the IN pin of the next slot
+(row a), read from the netlist:
+
+| Link | CONTR | IDENT | GRANT |
+|---|---|---|---|
+| Slot 1 IN (a21, a22, a23) | R301, 10 k to +5V standby | R302, 10 k to +5V standby | R303, 10 k to +5V standby |
+| Slot 1 OUT to slot 2 IN | J1 c21 to J2 a21 | J1 c22 to J2 a22 | J1 c23 to J2 a23 |
+| Slot 2 OUT to slot 3 IN | J2 c21 to J3 a21 | J2 c22 to J3 a22 | J2 c23 to J3 a23 |
+| Slot 3 OUT to slot 4 IN | J3 c21 to J4 a21 | J3 c22 to J4 a22 | J3 c23 to J4 a23 |
+| Slot 4 OUT (c21, c22, c23) | open | open | open |
+
+The links carry no resistors, as ND's termination sheet has none on these lines. Each one is a
+point-to-point track of one slot pitch, driven by the card before it.
+
+### With a CPU card in slot 1
+
+The CPU is the head of the chains and has no IN pins. Checked on 2026-12-20 against the netlists
+of ODIN rev1 and LOKI rev1 and against the ND-120 notes (nd-120
+`Verilog/docs/nd-bus-interface-3202d.md`); nothing was measured or simulated.
+
+- **IDENT and GRANT reach slot 2 as they should.** The CPU drives OUTIDENT on c22 and OUTGRANT on
+  c23, the pins Bifrost links to slot 2's a22 and a23.
+  - ODIN: a 74AHCT125 on +5 V (U15) with both enables tied to ground, so both lines are driven
+    high or low at all times. Its inputs have 10 k to +3.3 V, so the lines rest high (inactive)
+    until the FPGA is configured.
+  - ND-120 CPU 3202D, from the notes: OUTIDENT on C22 from a 3-state 74F241 with a pull-up on the
+    CPU board, OUTGRANT on C23 from a gate whose chip type the notes do not give.
+  - LOKI in slot 2 has 1 kΩ to +5 V on INIDENT (with 100 pF) and on INGRANT, and passes both on
+    to slot 3 through its own 74AHCT125 on +5 V.
+- **R301-R303 do nothing with a CPU in slot 1**: they sit on pins a CPU does not have. They hold
+  the IN pins inactive when a device card stands in slot 1 with no CPU.
+
+### CONTR is not driven: as designed
+
+With a CPU in slot 1 nothing drives the CONTR chain, and slot 2's INCONTR (a21) floats.
+
+- ND marks INCONTR, OUTCONTR and BCRQ as "future extensions" (source and user code E in the
+  backplane table of ND-06.016.01, NORD-100 Input/Output System). No bus cycle in ND's manuals
+  uses them.
+- The 3202D has no CONTR pins. ODIN leaves a21 and c21 unconnected.
+- LOKI joins a21 to c21 with a 0 Ω resistor (R25) and reads neither pin: the net goes only to its
+  logic analyser header. With LOKI cards in the slots the chain is one floating net along the
+  backplane, with no logic input on it.
+
+**This is the intended design and is not to be changed** (Ronny Hansen, 2026-12-20): no pull-up
+and no driver is to be added to the CONTR links in a later revision, because no card uses the
+chain. The links themselves stay, so the backplane remains wired as ND's.
+
 ## Bus monitor LEDs
 
 Seven red LEDs show the bus lines that are most useful when bringing up a card: BMCL, BINT10,
@@ -237,6 +288,8 @@ Using both inputs from two different supplies parallels them through Q1/Q2 - don
 - DRC (KiCad 9 CLI, zones filled, schematic parity on): 0 errors, 0 warnings, 0 unconnected,
   0 parity differences.
 - Every bus net, chain link and PA code checked against the netlist.
+- The daisy chains followed from a CPU in slot 1 into slot 2, against the netlists of ODIN rev1 and
+  LOKI rev1 (2026-12-20): see "Daisy chains".
 
 ## Not verified
 
