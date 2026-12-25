@@ -10,6 +10,33 @@
 Board: 2 layers, 187 x 124.46 mm, 2.0 mm thick. Order options, part availability and how to
 pre-order the DIN connectors are in [docs/ORDERING.md](../../../../docs/ORDERING.md).
 
+## Placement check against JLCPCB's footprints (2026-12-25)
+
+`positions.csv` was checked with
+[`jlcpcb_placement_check.py`](https://github.com/RetroCoreLabs/TDV2USB/blob/master/hardware/kicad/tools/jlcpcb_placement_check.py)
+(see TDV2USB's `docs/JLCPCB-PLACEMENT.md`). The script lays JLCPCB's own footprint for each LCSC
+number on the board, as each row places it, and checks that pin 1 lands on pin 1. KiCad's rotations
+put eight parts wrong. The file now has these corrections, added to KiCad's rotation. The check then
+exits 0, with every pad within 0.38 mm:
+
+| Part | LCSC | JLCPCB footprint | Correction |
+|---|---|---|---|
+| U1 74HCT540 | C547776 | SO-20_L12.8-W7.5 | +270 (rotation 180) |
+| Q1, Q2 AO4407A | C2841482 | SOP-8_L5.0-W4.0 | +270 (rotation 0) |
+| J1-J4 DIN41612 | C5377898 | CONN-TH_96P PCN10-96S | +270 (rotation 270) |
+| J6 drive power | C305826 | CONN-TH_350211-1 | +180 (rotation 90) |
+
+Already right before the corrections: D1, D2 (BAT54WS), D3 (SS34), C1-C3, J5 and every resistor and
+capacitor.
+
+The script cannot settle these:
+- **D4 (C2297) and D6 (C2296).** They sit on their pads, but JLCPCB's pin 1 lands on the board's pin 2.
+  JLCPCB's footprint for both is `LED0805-R-RD`, and the `-R-` drawings number their pins the other
+  way round. TDV2USB used the same two LEDs and they were confirmed correct there. Still check the
+  cathode mark in the preview.
+- **SW1 (C55159907).** JLCPCB's footprint could not be fetched, so it is not checked. It is not
+  polarised; check that its 3 pins land on the 3 pads.
+
 ## Manual pin 1 and polarity check before paying
 
 The rotations in `positions.csv` are KiCad's own. They have not been checked against

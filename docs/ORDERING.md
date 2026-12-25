@@ -79,8 +79,9 @@ joints, and every board comes back finished.
 
 The full part-by-part check is in
 [hardware/kicad/rev1/Bifrost-manufacturing/README.md](../hardware/kicad/rev1/Bifrost-manufacturing/README.md#manual-pin-1-and-polarity-check-before-paying).
-In short, check in JLCPCB's placement preview, part by part: the rotations are KiCad's own and have
-not been checked against JLCPCB's part models. Look at pin 1 or polarity on U1 (SOIC-20),
+`positions.csv` has been checked against JLCPCB's own footprints (2026-12-25) and corrected for U1,
+Q1-Q2, J1-J4 and J6; D4, D6 and SW1 could not be settled by that check. Still look in JLCPCB's
+placement preview, part by part. Look at pin 1 or polarity on U1 (SOIC-20),
 Q1-Q2 (SOIC-8), D1-D2 (SOD-323), D3 (SMA), D4-D13 (LEDs), C1-C3 (radial electrolytics),
 J1-J6 and SW1. Check that Economic PCBA accepts a 2.0 mm board with these through-hole
 parts; if not, the form moves the order to Standard PCBA.
