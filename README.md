@@ -77,8 +77,8 @@ Manufacturing files for JLCPCB are made ([docs/ORDERING.md](docs/ORDERING.md)). 
 
 ## Cost
 
-JLCPCB's quote for five boards, red solder mask, with the parts fitted (2026-12-26): PCB 15.30 USD
-and PCBA 122.83 USD, **138.13 USD in total, about 27.60 USD a board**. Shipping and tax come on top.
+JLCPCB's quote for five boards, red solder mask, Economic PCBA, every part fitted (2026-12-26): PCB 15.30 USD
+and PCBA 122.32 USD, **137.62 USD in total, about 27.50 USD a board**. Shipping and tax come on top.
 The quote and the earlier estimate with its part list: [docs/COST.md](docs/COST.md).
 
 ## Documentation site

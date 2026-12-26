@@ -78,4 +78,4 @@ J1-J6 and SW1. Check that Economic PCBA accepts a 2.0 mm board with these throug
 parts; if not, the form moves the order to Standard PCBA.
 
 Prices, stock and fees above are from JLCPCB's site on 2026-12-17. Confirm them on the quote.
-JLCPCB's quote for five boards (red, 2026-12-26): PCB 15.30 + PCBA 122.83 = 138.13 USD, in [COST.md](COST.md).
+JLCPCB's quote for five boards (red, 2026-12-26): PCB 15.30 + PCBA 122.32 = 137.62 USD, in [COST.md](COST.md).
