@@ -1,24 +1,37 @@
 # What a Bifrost rev1 backplane costs to make
 
-An estimate made on 2026-12-20 for **five boards** from JLCPCB (its smallest order), with JLCPCB
-fitting every part. All sums are US dollars. The board has not been ordered, so none of this is a
-quote or an invoice. How to order is in [ORDERING.md](ORDERING.md).
+## JLCPCB's quote (2026-12-26)
+
+JLCPCB's order page on 2026-12-26 for **five boards**, **red** solder mask, with JLCPCB fitting the
+parts in the BOM. All sums are US dollars. Shipping, customs and tax are not included. How to order is
+in [ORDERING.md](ORDERING.md).
 
 | What | 5 boards | Per board |
 |---|---|---|
-| Bare boards, 187 x 124.46 mm, 2 layers, 2.0 mm thick | not known | not known |
+| Bare boards, 187 x 124.46 mm, 2 layers, 2.0 mm thick, red | 15.30 | 3.06 |
+| Assembly and parts (PCBA) | 122.83 | 24.57 |
+| **Total** | **138.13** | **27.63** |
+
+A power supply (ATX or a drive power lead) and the cards are not part of the backplane.
+
+The line-by-line split of the PCBA price was not recorded. The estimate below (made before the
+quote, from JLCPCB's published Economic PCBA fees) shows where the money goes; it came to 140.42 for
+assembly and parts, close to the quoted 122.83.
+
+## The estimate made before the quote (2026-12-20)
+
+An estimate for **five boards** with JLCPCB fitting every part, made before the board was quoted.
+
+| What | 5 boards | Per board |
+|---|---|---|
+| Bare boards, 187 x 124.46 mm, 2 layers, 2.0 mm thick | not estimated (quoted 15.30 above) | |
 | Assembly and parts, every part fitted, at Economic PCBA fees | 140.42 | 28.08 |
 
-- **The bare boards are the open item.** The board is larger than 100 x 100 mm and 2.0 mm thick, so
-  JLCPCB's "from $2.00" offer does not apply, and its published tables give no price for it. Only the
-  quote form does: upload `Bifrost-gerbers.zip` to see it.
 - **SW1, the power switch (C55159907), has no price in the list used here.** It is counted as fitted
   but not priced.
-- **Economic or Standard PCBA.** Whether Economic PCBA takes a 2.0 mm board with these through-hole
-  parts is not checked ([ORDERING.md](ORDERING.md#before-paying)). At Standard PCBA fees the setup is
-  25.56, the stencil 8.21 and the feeder fee 1.53 for each of the 23 part numbers, about
-  25 more than the sum above, and JLCPCB may add fixture and packing fees that are not
-  estimated here.
+- **Economic or Standard PCBA.** At Standard PCBA fees the setup is 25.56, the stencil 8.21 and the
+  feeder fee 1.53 for each of the 23 part numbers, about 25 more than the sum above, and JLCPCB may
+  add fixture and packing fees that are not estimated here.
 - **Stock of the slot connectors.** The price list showed 798 of C5377898 in stock on 2026-12-24
   (0 on 2026-12-19), enough for five boards. Confirm at the BOM step; what to do if it drops is in
   [ORDERING.md](ORDERING.md#din-connector-stock).
@@ -27,9 +40,7 @@ Where the money goes: 421 hand-soldered through-hole joints per board, 384 of th
 41612 sockets (38.10 for five boards); 11 different extended parts at 3.07 each (33.77); and the
 parts, where the four sockets are 5.22 of the 10.94 per board.
 
-A power supply (ATX or a drive power lead) and the cards are not part of the backplane.
-
-## The sum for five boards
+## The estimate, line by line
 
 Board: 187.0 x 124.46 mm, 2 layers, 2.0 mm thick.
 Order: 5 boards, Economic PCBA, every part in the BOM with an LCSC number fitted.

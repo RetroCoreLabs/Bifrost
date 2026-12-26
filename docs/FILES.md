@@ -24,6 +24,6 @@ Read with it:
 - [The manufacturing files](../hardware/kicad/rev1/Bifrost-manufacturing/README.md), with the pin 1
   and polarity check to do before paying.
 - [Ordering](ORDERING.md): order options, part availability and how to pre-order the DIN connectors.
-- [Estimated cost](COST.md): about 28 USD a board for assembly and parts in a batch of five, without
-  the bare boards, shipping and tax. An estimate, not a quote.
+- [Cost](COST.md): JLCPCB's quote for five boards (red): PCB 15.30 + PCBA 122.83 = 138.13 USD,
+  about 27.60 USD a board, without shipping and tax.
 - [Design notes](DESIGN.md): connector orientation, signal table, termination, power entry, layout.
