@@ -32,48 +32,39 @@ of checking).
 No Basic 1206 part exists in 220, 330 or 390 ohm. The pull-ups must stay 1206: a 180 ohm
 pull-up holding a line low dissipates 5^2/180 = 139 mW, above an 0805's 125 mW rating.
 
-## The DIN connector is the limit
+## DIN connector stock
 
-JLCPCB had **16** of C5377898 in stock on 2026-12-17. A copy of JLCPCB's parts list
-(jlcsearch.tscircuit.com) showed **0** on 2026-12-19; check the stock on JLCPCB's own page before
-choosing, because with none in stock only options 2 and 3 are left. Each board needs 4, so:
+The four slot connectors (J1-J4, C5377898) are the part to watch: each board needs 4, so five
+assembled boards need 20.
 
-- 4 assembled boards use all 16;
-- 5 assembled boards need 20.
+| Date | Stock | Source |
+|---|---|---|
+| 2026-12-17 | 16 | JLCPCB |
+| 2026-12-19 | 0 | jlcsearch.tscircuit.com (a copy of JLCPCB's parts list) |
+| 2026-12-24 | **798** ($1.39 each) | jlcsearch.tscircuit.com |
 
-JLCPCB fits a part on every assembled board or on none, so it cannot fit connectors on only
-some of the boards in one order. The choices are:
+**Stock is fine now: order 5 PCBs with PCBA Qty 5, fully assembled.** Confirm at the BOM step that
+JLCPCB shows 20 or more of C5377898; the order form has the live figure.
 
-1. **5 PCBs, PCBA Qty 4.** Uses the 16 in stock; the 5th board comes bare (spare PCB).
+### If the stock drops below 20 again
+
+JLCPCB fits a part on every assembled board or on none. The choices then are:
+
+1. **5 PCBs, PCBA Qty 4** (needs 16). The 5th board comes bare (spare PCB).
 2. **5 PCBs, PCBA Qty 5, J1-J4 unticked** at the BOM step. You fit all 20 connectors yourself
    (20 x 96 = 1920 joints).
-3. **5 PCBs, PCBA Qty 5, fully assembled**, after pre-ordering connectors (below).
+3. **5 PCBs, PCBA Qty 5, fully assembled**, after pre-ordering connectors:
+   1. Sign in at jlcpcb.com, open **Parts Manager -> My Parts Lib -> Order Parts**.
+   2. Choose **JLCPCB Parts (pre-order)**, search **C5377898** (HCTL HC-CZ254-3-32-Z-11.5-G0-F).
+   3. Order **24** (20 plus 4 spares). Parts of the same number from different sources cannot be
+      combined in one PCBA order, so pre-order all 20 or more rather than topping up public stock.
+      A minimum order quantity can apply.
+   4. Add to cart -> **Secure Checkout** and pay within 168 hours.
+   5. Wait until they show in stock in **My Parts Lib**: a few days from LCSC, 9-20 business days
+      through Global Sourcing (connectors there can attract 3-30 % duty or a $20 inspection fee).
+   6. In the PCB + PCBA order, choose the C5377898 line **from My Parts Lib** at the BOM step.
 
-## How to pre-order the connectors
-
-Pre-ordered parts are never shipped to you. They go into your private parts library at
-JLCPCB and are used by a later PCBA order once they have arrived in JLCPCB's warehouse.
-
-1. Sign in at jlcpcb.com and open **Parts Manager -> My Parts Lib -> Order Parts**.
-2. Choose **JLCPCB Parts (pre-order)** and search for **C5377898**
-   (HCTL HC-CZ254-3-32-Z-11.5-G0-F).
-3. Set the quantity. Order **24**: 20 for five boards plus 4 spares.
-   - JLCPCB's help says parts of the same number from different sources cannot be combined
-     in one PCBA order, so pre-order the full 20 or more instead of topping up the 16 in
-     public stock with 4.
-   - A minimum order quantity can apply; the page shows it.
-4. Add to cart -> **Secure Checkout**, enter the billing details and pay. A pre-order must be
-   paid within 168 hours or it lapses.
-5. Wait until the parts show as in stock in **My Parts Lib**. Parts held at LCSC arrive in a
-   few days; if JLCPCB has to buy them through **Global Sourcing**, allow 9-20 business days,
-   and connectors there can attract 3-30 % duty or a $20 inspection fee.
-6. Place the PCB + PCBA order: upload the three files, set PCBA Qty 5, and at the BOM step
-   choose the C5377898 line **from My Parts Lib** (your pre-ordered stock), not public stock.
-
-Price at the time of checking: $1.30 each at 10-39 pcs, so 24 connectors are about $31.
-Fitting them: 1920 through-hole joints x $0.0164 = about $31.50, plus $3.58 hand-soldering
-labour per order. Compared with option 1, pre-ordering adds only the 4 connectors and their
-joints, and every board comes back finished.
+Pre-ordered parts are never shipped to you; they are held for your later PCBA orders.
 
 ## Before paying
 

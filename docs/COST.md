@@ -19,9 +19,9 @@ quote or an invoice. How to order is in [ORDERING.md](ORDERING.md).
   25.56, the stencil 8.21 and the feeder fee 1.53 for each of the 23 part numbers, about
   25 more than the sum above, and JLCPCB may add fixture and packing fees that are not
   estimated here.
-- **Stock of the slot connectors.** The price list showed 0 of C5377898 in stock on 2026-12-19,
-  against 16 on JLCPCB's site two days before. If that is right, the connectors have to be
-  pre-ordered for any assembled order: [ORDERING.md](ORDERING.md#how-to-pre-order-the-connectors).
+- **Stock of the slot connectors.** The price list showed 798 of C5377898 in stock on 2026-12-24
+  (0 on 2026-12-19), enough for five boards. Confirm at the BOM step; what to do if it drops is in
+  [ORDERING.md](ORDERING.md#din-connector-stock).
 
 Where the money goes: 421 hand-soldered through-hole joints per board, 384 of them on the four DIN
 41612 sockets (38.10 for five boards); 11 different extended parts at 3.07 each (33.77); and the
